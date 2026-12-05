@@ -224,7 +224,7 @@ The biggest product risk is that values are built from asking prices, which usua
 - eBay search is built three times (`index.js`, `cronJob.js`, `appraisal.js`).
 - `EBAY_MOCK=1` only changes a UI label; no mock exists.
 - Server port defaults to 5000 but the dev proxy expects 5001.
-- No tests, CI, Dockerfile or hosting target.
+- Unit tests cover only the price and collection math (`npm test`); routes, auth and the daily job are untested. No CI, Dockerfile or hosting target.
 
 ### Open questions
 
@@ -237,7 +237,7 @@ The biggest product risk is that values are built from asking prices, which usua
 
 ### Roadmap
 
-1. **Harden** — delete a watched figure, password reset, fix the UTC/midnight mismatch, share one eBay search module, add tests and CI.
+1. **Harden** — delete a watched figure, password reset, fix the UTC/midnight mismatch, share one eBay search module, extend tests to the API routes, add CI.
 2. **Deploy** — pick hosting, set production eBay keys, add logging for snapshot failures and Claude cost.
 3. **Trust the numbers** — labelled photo test set, sold prices via Marketplace Insights, listing-photo checks.
 4. **Grow the collection** — reference catalogue of figures (see below), price alerts on watched figures, collection export.

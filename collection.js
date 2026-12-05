@@ -18,7 +18,7 @@ export function latestSnapshot(figure) {
 
 // Reads the editable fields from a request body. A field sent as null or '' comes back as
 // undefined, which clears it on update. Fields not sent are left out.
-function parseFields(body) {
+export function parseFields(body) {
   const fields = {};
   const has = (key) => Object.prototype.hasOwnProperty.call(body, key);
 
@@ -66,7 +66,7 @@ function parseFields(body) {
   return fields;
 }
 
-function shapeItem(item) {
+export function shapeItem(item) {
   const figure = item.trackedFigure;
   const latest = latestSnapshot(figure);
   const quantity = item.quantity;

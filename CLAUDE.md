@@ -24,7 +24,9 @@ Other commands:
 
 ## Checking changes
 
-There is no test suite (`npm test` is a placeholder) and no CI. For client changes, run the lint. For server changes, at least start the server and hit the changed route. Say plainly what was and was not verified.
+`npm test` runs the unit tests in `test/` with Node's built-in runner (no extra packages). They cover the price and collection math: `utils/priceCalculator.js`, `client/src/estimate.js`, and `collectionTotals` / `shapeItem` / `parseFields` in `collection.js`. They need no database or network. Run them after touching any of that code, and add a test when changing its behaviour.
+
+Routes, auth, the daily job and the UI have no tests and there is no CI. For client changes, also run the lint. For server route changes, start the server and hit the changed route. Say plainly what was and was not verified.
 
 `EBAY_MOCK=1` only changes a UI label; there is no mock eBay. eBay sandbox data is sparse, so realistic prices need production keys.
 
